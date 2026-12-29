@@ -1,66 +1,52 @@
 # RhinoQuickCmd — 犀牛 8 常用命令快捷面板
 
-专为“**记不住 Rhino 英文命令、想点一下就用**”打造的 Windows 版 **Rhino 8 原生可停靠中文命令面板插件**。单文件零第三方依赖，拖进犀牛即用。
+[![Build & Release](https://github.com/mrqin21-lab/rhino-quick-cmd/actions/workflows/release.yml/badge.svg)](https://github.com/mrqin21-lab/rhino-quick-cmd/actions/workflows/release.yml)
+
+专为“**记不住 Rhino 英文命令、想点一下就用**”打造的 **Rhino 8 原生可停靠中文命令面板插件**，支持 **Windows & macOS（Apple Silicon M 系列 / Intel）双平台**，零第三方依赖。
+
+## 支持平台
+
+| 平台 | Rhino 版本 | 状态 |
+| :--- | :--- | :--- |
+| **Windows** | Rhino 8 (`net7.0`) | ✅ 完整支持（含中英文输入法自动切换） |
+| **macOS (M1/M2/M3/M4 & Intel)** | Rhino 8 (`net7.0`) | ✅ 面板、拖拽、去重、别名同步、搜索完整支持（输入法自动切换仅支持 Windows） |
 
 ## 核心特性
 
-- **单列极简中文面板 + 自适应深浅色主题**
-  - 原生 `IPanel` 停靠面板，自动适配 Rhino 8 浅色/深色主题；
-  - 右侧淡色小徽章同步显示你设置的命令别名，边点边记（面板拉窄自动隐藏，悬停查看完整名称、宏与别名）。
-- **防误触拖拽排序 & 轻量视觉区分**
-  - 单击直接执行命令；按住鼠标拖动超过 6px 即可自由调整顺序（支持插入指示线和边缘自动滚动）；
-  - 不做臃肿分组，仅用**极细分隔线 + 左侧 3px 柔和色条**（6 色可选）轻松区分曲线、曲面、网格、变换与脚本；
-  - 右键菜单支持编辑、复制、标色、插分隔线、上下移与删除（删带别名项时可选择是否同步删除 Rhino 别名，默认不删防误伤）。
-- **智能去重提醒 & 一键扫描去重**
-  - 新增/编辑命令时自动忽略大小写、`!`、`_` 并**穿透别名**识别真实命令；
-  - 若列表已存在相同命令，立即黄条提醒并支持**一键定位高亮跳转**，也可按需保留不同参数版本；
-  - 齿轮菜单内置「检查重复命令」，支持全表扫描勾选清理。
-- **专为“记不住命令”设计的小帮手**
-  - **「抓取刚用」**：刚点完某个原生图标记不住英文？一键抓取填入；
-  - **「查找命令」**：中英文模糊搜索 Rhino 全部内置命令；
-  - **别名双向同步 & 导入**：添加时可选择同步写入 Rhino 命令别名，也支持一键导入 Rhino 现有别名。
-- **中英文输入法自动切换**（兼容微信输入法、搜狗、微软拼音）
-  - **进入 / 切回 Rhino 主窗口**：自动切到纯英文键盘（`0x0409`），敲命令别名再也不弹拼音候选框；
-  - **弹出保存 / 另存为 / 导出 / 打开 / 导入等文件弹窗**：自动切回中文输入法，直接输中文文件名（并延迟补发确保输入框获焦生效）；
-  - **点进搜索框 / 中文弹窗 / 离开 Rhino 切去其他软件**：自动切回中文；
-  - 仅在焦点切换瞬间执行一次，不强锁不抢手动切换；可在齿轮菜单 `⚙ → 输入法自动切换` 中随时开关或测试。
+- **单列极简中文面板 + 自适应深浅色主题**：原生 `IPanel` 停靠面板，自动适配浅色/深色主题与系统字体（Windows `Microsoft YaHei UI` / macOS `PingFang SC`）；右侧淡色徽章显示命令别名。
+- **防误触拖拽排序 & 轻量视觉区分**：单击执行、拖动超过 6px 排序；支持**极细分隔线 + 左侧 3px 柔和色条**（6 色可选）；右键菜单支持编辑、复制、标色、插分隔线、上下移与删除。
+- **智能去重提醒 & 一键扫描去重**：自动忽略大小写、`!`、`_` 并**穿透别名**识别真实命令；重复时黄条提醒并支持一键定位高亮；齿轮菜单内置「检查重复命令」。
+- **专为“记不住命令”设计的小帮手**：内置「抓取刚用」和「查找命令」（中英文模糊搜索 Rhino 全部内置命令），支持命令别名安全双向同步与一键导入。
+- **中英文输入法自动切换（Windows）**：进 Rhino 主窗口自动切纯英文键盘（`0x0409`）；弹出保存/另存为/导出/打开/导入等文件弹窗、搜索框/中文窗口以及离开 Rhino 时自动切回中文（兼容微信输入法、搜狗、微软拼音）。
 
-## 2 步快速安装
+## 安装方法（Win & Mac 通用）
 
-1. 前往本仓库 [Releases](https://github.com/mrqin21-lab/rhino-quick-cmd/releases) 下载最新的 **`RhinoQuickCmd.rhp`**，**直接拖进 Rhino 8 窗口**完成安装。
-2. 在 Rhino 命令行输入 **`QuickCmd`** 或 **`常用命令`** 回车，即可打开面板并拖动停靠到界面左侧（或右侧）。
+1. 前往 [Releases](https://github.com/mrqin21-lab/rhino-quick-cmd/releases) 下载最新的安装包：
+   - **推荐（Win + Mac 通用）**：**`rhinoquickcmd-1.1.0-rh8_0-any.yak`**（Rhino 官方跨平台包）
+   - **备用单文件**：**`RhinoQuickCmd.rhp`**（`net7.0`）
+2. **直接把文件拖进 Rhino 8 窗口**完成安装（Mac 用户若提示未签名/需要重启 Rhino，重启 Rhino 8 即可生效）。
+3. 在 Rhino 命令行输入 **`QuickCmd`** 或 **`常用命令`** 回车，即可打开面板并拖动停靠到侧边。
 
 > 首次打开会自动预置一套去重精校后的 81 条常用命令清单 + 5 条分隔线，**不会改动你原有的 Rhino 别名表**。
 
 ## 配置文件与备份
 
-- 默认配置文件路径：`%APPDATA%\RhinoQuickCmd\commands.json`（UTF-8 无 BOM，原子写入防损坏）
-- 在面板右上角齿轮菜单 `⚙` 中支持：
-  - **显示密度**：紧凑 / 标准 / 宽松
-  - **导出配置备份 / 导入配置文件**
-  - **恢复默认清单** / **打开配置文件夹**
+- **Windows**：`%APPDATA%\RhinoQuickCmd\commands.json`
+- **macOS**：`~/.config/RhinoQuickCmd/commands.json`（或点击齿轮菜单 `⚙ → 打开配置文件夹` 一键直达）
+- 支持导出配置备份、导入配置文件、调整显示密度（紧凑/标准/宽松）和恢复默认清单。
 
-## 从源码编译（无需安装 Visual Studio）
+## 从源码编译
 
-插件使用严格 C# 5.0 语法编写，直接调用 Windows 自带的 .NET Framework `csc.exe` 即可一键编译，零 NuGet / 第三方依赖：
-
-```powershell
-# 编译（会自动从注册表定位本机 Rhino 8 安装目录）
-powershell -ExecutionPolicy Bypass -File .\build.ps1
-
-# 运行自动化校验测试
-powershell -ExecutionPolicy Bypass -File .\verify.ps1
+```bash
+# 任意安装了 .NET 8 SDK 的 Windows / macOS / Linux 机器均可编译
+dotnet build RhinoQuickCmd.csproj -c Release
 ```
 
-如果编译时 Rhino 8 正在运行并锁定了旧 `.rhp`，`build.ps1` 会自动输出到 `dist\RhinoQuickCmd.new.rhp`，关闭 Rhino 后双击 `更新插件.bat` 即可一键覆盖更新（原有配置完整保留）。
+Windows 无 Visual Studio / .NET SDK 时，也可直接运行 `powershell -ExecutionPolicy Bypass -File .\build.ps1` 使用系统自带 `csc.exe` 编译。
 
 ## 联动推荐
 
-如果你还从事板材/异形构件拆块、放平排版、编号标注与下料，欢迎搭配使用兄弟开源插件：
-
-- [**rhino-board-tools（板材拆块与放平排版工具箱）**](https://github.com/mrqin21-lab/rhino-board-tools)
-
-面板中的 `FP`（`BT_FlattenManual`）和 `BH`（`BT_SolidNumber`）默认已对接 `rhino-board-tools` 的原生命令。
+- [**rhino-board-tools（板材拆块与放平排版工具箱 · Win & Mac 双平台）**](https://github.com/mrqin21-lab/rhino-board-tools)
 
 ## 开源协议
 

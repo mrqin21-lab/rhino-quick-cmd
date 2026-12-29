@@ -75,7 +75,9 @@ namespace RhinoQuickCmd.UI
             }
             _density = density;
 
-            string fontFamily = "Microsoft YaHei UI";
+            string fontFamily = System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(System.Runtime.InteropServices.OSPlatform.OSX)
+                ? "PingFang SC"
+                : "Microsoft YaHei UI";
             float nameSize;
             float aliasSize;
 

@@ -130,6 +130,11 @@ namespace RhinoQuickCmd.Services
         private IntPtr _deferredHwnd = IntPtr.Zero;
         private bool _deferredChinese = false;
 
+        public static bool IsSupportedPlatform
+        {
+            get { return RuntimeInformation.IsOSPlatform(OSPlatform.Windows); }
+        }
+
         public bool Enabled { get; set; }
         public bool SwitchChineseOnLeave { get; set; }
 
@@ -144,7 +149,7 @@ namespace RhinoQuickCmd.Services
             Enabled = enabled;
             SwitchChineseOnLeave = switchChineseOnLeave;
 
-            if (_started)
+            if (!IsSupportedPlatform || _started)
             {
                 return;
             }
@@ -190,7 +195,7 @@ namespace RhinoQuickCmd.Services
 
         public void Stop()
         {
-            if (!_started)
+            if (!IsSupportedPlatform || !_started)
             {
                 return;
             }
@@ -278,7 +283,7 @@ namespace RhinoQuickCmd.Services
 
         public void NotifyChineseInputFocused()
         {
-            if (!Enabled)
+            if (!IsSupportedPlatform || !Enabled)
             {
                 return;
             }
@@ -291,7 +296,7 @@ namespace RhinoQuickCmd.Services
 
         public void NotifyChineseInputBlurred()
         {
-            if (!Enabled)
+            if (!IsSupportedPlatform || !Enabled)
             {
                 return;
             }
@@ -314,6 +319,10 @@ namespace RhinoQuickCmd.Services
 
         public void ManualTestSwitch(bool toEnglish)
         {
+            if (!IsSupportedPlatform)
+            {
+                return;
+            }
             DiscoverKeyboardLayouts();
             IntPtr fg = GetForegroundWindow();
             if (fg == IntPtr.Zero)

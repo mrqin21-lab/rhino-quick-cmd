@@ -550,44 +550,54 @@ namespace RhinoQuickCmd.UI
             };
             menu.Items.Add(toggleBadge);
 
-            ButtonMenuItem imeMenu = new ButtonMenuItem();
-            imeMenu.Text = "输入法自动切换";
-
-            CheckMenuItem imeEnable = new CheckMenuItem();
-            imeEnable.Text = "启用（进犀牛英文 / 保存文件中文）";
-            imeEnable.Checked = _config.AutoSwitchIme;
-            imeEnable.Click += delegate
+            if (ImeAutoSwitchService.IsSupportedPlatform)
             {
-                _config.AutoSwitchIme = !_config.AutoSwitchIme;
-                ImeAutoSwitchService.Instance.Enabled = _config.AutoSwitchIme;
-                ConfigStorage.Save(_config);
-            };
-            imeMenu.Items.Add(imeEnable);
+                ButtonMenuItem imeMenu = new ButtonMenuItem();
+                imeMenu.Text = "输入法自动切换";
 
-            CheckMenuItem imeLeave = new CheckMenuItem();
-            imeLeave.Text = "离开犀牛切去其他软件时自动切中文";
-            imeLeave.Checked = _config.SwitchChineseOnLeaveRhino;
-            imeLeave.Click += delegate
+                CheckMenuItem imeEnable = new CheckMenuItem();
+                imeEnable.Text = "启用（进犀牛英文 / 保存文件中文）";
+                imeEnable.Checked = _config.AutoSwitchIme;
+                imeEnable.Click += delegate
+                {
+                    _config.AutoSwitchIme = !_config.AutoSwitchIme;
+                    ImeAutoSwitchService.Instance.Enabled = _config.AutoSwitchIme;
+                    ConfigStorage.Save(_config);
+                };
+                imeMenu.Items.Add(imeEnable);
+
+                CheckMenuItem imeLeave = new CheckMenuItem();
+                imeLeave.Text = "离开犀牛切去其他软件时自动切中文";
+                imeLeave.Checked = _config.SwitchChineseOnLeaveRhino;
+                imeLeave.Click += delegate
+                {
+                    _config.SwitchChineseOnLeaveRhino = !_config.SwitchChineseOnLeaveRhino;
+                    ImeAutoSwitchService.Instance.SwitchChineseOnLeave = _config.SwitchChineseOnLeaveRhino;
+                    ConfigStorage.Save(_config);
+                };
+                imeMenu.Items.Add(imeLeave);
+
+                imeMenu.Items.Add(new SeparatorMenuItem());
+
+                ButtonMenuItem testEn = new ButtonMenuItem();
+                testEn.Text = "测试切换英文";
+                testEn.Click += delegate { ImeAutoSwitchService.Instance.ManualTestSwitch(true); };
+                imeMenu.Items.Add(testEn);
+
+                ButtonMenuItem testZh = new ButtonMenuItem();
+                testZh.Text = "测试切换中文";
+                testZh.Click += delegate { ImeAutoSwitchService.Instance.ManualTestSwitch(false); };
+                imeMenu.Items.Add(testZh);
+
+                menu.Items.Add(imeMenu);
+            }
+            else
             {
-                _config.SwitchChineseOnLeaveRhino = !_config.SwitchChineseOnLeaveRhino;
-                ImeAutoSwitchService.Instance.SwitchChineseOnLeave = _config.SwitchChineseOnLeaveRhino;
-                ConfigStorage.Save(_config);
-            };
-            imeMenu.Items.Add(imeLeave);
-
-            imeMenu.Items.Add(new SeparatorMenuItem());
-
-            ButtonMenuItem testEn = new ButtonMenuItem();
-            testEn.Text = "测试切换英文";
-            testEn.Click += delegate { ImeAutoSwitchService.Instance.ManualTestSwitch(true); };
-            imeMenu.Items.Add(testEn);
-
-            ButtonMenuItem testZh = new ButtonMenuItem();
-            testZh.Text = "测试切换中文";
-            testZh.Click += delegate { ImeAutoSwitchService.Instance.ManualTestSwitch(false); };
-            imeMenu.Items.Add(testZh);
-
-            menu.Items.Add(imeMenu);
+                ButtonMenuItem imeHint = new ButtonMenuItem();
+                imeHint.Text = "输入法自动切换（仅支持 Windows）";
+                imeHint.Enabled = false;
+                menu.Items.Add(imeHint);
+            }
 
             menu.Items.Add(new SeparatorMenuItem());
 
@@ -759,7 +769,21 @@ namespace RhinoQuickCmd.UI
                 {
                     System.IO.Directory.CreateDirectory(dir);
                 }
-                Process.Start("explorer.exe", dir);
+                if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
+                {
+                    Process.Start("open", dir);
+                }
+                else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+                {
+                    Process.Start("explorer.exe", dir);
+                }
+                else
+                {
+                    ProcessStartInfo psi = new ProcessStartInfo();
+                    psi.FileName = dir;
+                    psi.UseShellExecute = true;
+                    Process.Start(psi);
+                }
             }
             catch (Exception ex)
             {

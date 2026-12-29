@@ -100,7 +100,15 @@ namespace RhinoQuickCmd.Services
             File.WriteAllText(tempPath, content, Utf8NoBom);
             if (File.Exists(targetPath))
             {
-                File.Replace(tempPath, targetPath, null, true);
+                try
+                {
+                    File.Replace(tempPath, targetPath, null, true);
+                }
+                catch
+                {
+                    File.Copy(tempPath, targetPath, true);
+                    File.Delete(tempPath);
+                }
             }
             else
             {
