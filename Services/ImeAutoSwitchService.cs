@@ -115,6 +115,7 @@ namespace RhinoQuickCmd.Services
             "Save", "Export", "Open", "Import",
             "添加常用命令", "编辑常用命令", "查找 Rhino",
             "编号查询", "从 Rhino 现有别名导入",
+            "设置快捷键", "板材工具箱",
             "文字", "Text", "注解", "Dot"
         };
 
@@ -547,6 +548,10 @@ namespace RhinoQuickCmd.Services
         {
             try
             {
+                if (_hklEnglish == IntPtr.Zero)
+                {
+                    DiscoverKeyboardLayouts();
+                }
                 IntPtr focusHwnd = GetFocusControlHandle(hwnd);
                 if (_hklEnglish != IntPtr.Zero)
                 {
@@ -575,6 +580,10 @@ namespace RhinoQuickCmd.Services
         {
             try
             {
+                if (_hklChinese == IntPtr.Zero)
+                {
+                    DiscoverKeyboardLayouts();
+                }
                 IntPtr focusHwnd = GetFocusControlHandle(hwnd);
                 if (_hklChinese != IntPtr.Zero)
                 {

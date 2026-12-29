@@ -22,7 +22,7 @@
 ## 安装方法（Win & Mac 通用）
 
 1. 前往 [Releases](https://github.com/mrqin21-lab/rhino-quick-cmd/releases) 下载最新的安装包：
-   - **推荐（Win + Mac 通用）**：**`rhinoquickcmd-1.1.0-rh8_0-any.yak`**（Rhino 官方跨平台包）
+   - **推荐（Win + Mac 通用）**：**`rhinoquickcmd-1.1.1-rh8_0-any.yak`**（Rhino 官方跨平台包）
    - **备用单文件**：**`RhinoQuickCmd.rhp`**（`net7.0`）
 2. **直接把文件拖进 Rhino 8 窗口**完成安装（Mac 用户若提示未签名/需要重启 Rhino，重启 Rhino 8 即可生效）。
 3. 在 Rhino 命令行输入 **`QuickCmd`** 或 **`常用命令`** 回车，即可打开面板并拖动停靠到侧边。

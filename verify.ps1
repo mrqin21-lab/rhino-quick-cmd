@@ -182,6 +182,10 @@ Assert-True ($aLeaveOn -eq [RhinoQuickCmd.Services.ImeTargetAction]::Chinese) 'L
 Assert-True ($aLeaveOff -eq [RhinoQuickCmd.Services.ImeTargetAction]::None) 'Leaving Rhino (option OFF) -> None'
 Assert-True ($aExtToExt -eq [RhinoQuickCmd.Services.ImeTargetAction]::None) 'Switching between external apps -> None'
 
+$btTitle = [string]([char]0x8BBE) + [string]([char]0x7F6E) + [string]([char]0x5FEB) + [string]([char]0x6377) + [string]([char]0x952E) + [string]([char]0x4E0E) + [string]([char]0x540D) + [string]([char]0x79F0)
+$aBtEdit = [RhinoQuickCmd.Services.ImeAutoSwitchService]::ClassifyWindow($true, $false, 'HwndWrapper', $btTitle, $true, $true)
+Assert-True ($aBtEdit -eq [RhinoQuickCmd.Services.ImeTargetAction]::Chinese) 'BoardTools EditToolButton dialog -> Chinese'
+
 Write-Host ''
 Write-Host "Summary: $script:passed passed, $script:failed failed"
 if ($script:failed -gt 0) {

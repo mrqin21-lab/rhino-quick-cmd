@@ -1,34 +1,40 @@
 @echo off
-chcp 65001 >nul
 setlocal
-set "DIST=%~dp0dist"
-set "NEW_RHP=%DIST%\RhinoQuickCmd.new.rhp"
-set "TARGET_RHP=%DIST%\RhinoQuickCmd.rhp"
+cd /d "%~dp0"
+title ���� RhinoQuickCmd ���
 
-echo ========================================
-echo    RhinoQuickCmd 常用命令插件 一键更新
-echo ========================================
-echo.
-
-if not exist "%NEW_RHP%" (
-    echo [提示] 未发现待更新文件 RhinoQuickCmd.new.rhp，当前插件已是最新版本！
+if not exist "dist\RhinoQuickCmd.new.rhp" (
+    if exist "dist\RhinoQuickCmd.rhp" (
+        echo δ���ִ������ļ���dist\RhinoQuickCmd.new.rhp������ǰ�������°汾��
+    ) else (
+        echo δ�ҵ�����ļ� dist\RhinoQuickCmd.rhp �� dist\RhinoQuickCmd.new.rhp������Ŀ¼��
+    )
     pause
     exit /b 0
 )
 
 :retry
-copy /y "%NEW_RHP%" "%TARGET_RHP%" >nul 2>&1
-if errorlevel 1 (
-    echo [等待] 检测到 Rhino 8 正在运行，插件文件被占用。
-    echo 请先保存模型并关闭 Rhino 8，然后按任意键继续覆盖更新...
+tasklist /FI "IMAGENAME eq Rhino.exe" 2>nul | find /I "Rhino.exe" >nul
+if not errorlevel 1 (
+    echo.
+    echo ��⵽ Rhino 8 �������У����ȹر����� Rhino ���ں����������...
     pause >nul
     goto retry
 )
 
-del /f /q "%NEW_RHP%" >nul 2>&1
+copy /y "dist\RhinoQuickCmd.new.rhp" "dist\RhinoQuickCmd.rhp" >nul
+if errorlevel 1 (
+    echo.
+    echo ����ļ��Ա�ռ�ã���ȷ�� Rhino ����ȫ�رպ����������...
+    pause >nul
+    goto retry
+)
+
+del /f /q "dist\RhinoQuickCmd.new.rhp"
 echo.
-echo [成功] 插件已更新完成！
-echo 直接重新打开 Rhino 8 即可生效，无需重新拖动安装，原有命令配置全部保留。
+echo ���³ɹ������ڿ������´� Rhino 8 ʹ�����°汾�� RhinoQuickCmd �����
+echo.
+for %%F in ("dist\RhinoQuickCmd.rhp") do echo �ļ�: %%~fF  ��С: %%~zF �ֽ�  ʱ��: %%~tF
 echo.
 pause
 exit /b 0
