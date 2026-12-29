@@ -45,20 +45,13 @@ namespace RhinoQuickCmd
 
         private void RegisterQuickCmdPanel()
         {
-            try
-            {
-                Panels.RegisterPanel(
-                    this,
-                    typeof(QuickCmdPanel),
-                    "常用命令",
-                    typeof(QuickCmdPlugIn).Assembly,
-                    "RhinoQuickCmd.Resources.panel_icon.svg",
-                    PanelType.System);
-            }
-            catch
-            {
-                Panels.RegisterPanel(this, typeof(QuickCmdPanel), "常用命令", (System.Drawing.Icon)null, PanelType.System);
-            }
+            Panels.RegisterPanel(
+                this,
+                typeof(QuickCmdPanel),
+                "常用命令",
+                typeof(QuickCmdPlugIn).Assembly,
+                "RhinoQuickCmd.Resources.panel_icon.svg",
+                PanelType.System);
         }
 
         protected override void OnShutdown()
