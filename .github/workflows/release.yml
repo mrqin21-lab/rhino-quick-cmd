@@ -31,8 +31,8 @@ jobs:
             TAG="${GITHUB_REF#refs/tags/}"
             VER="${TAG#v}"
           else
-            TAG="v1.1.0"
-            VER="1.1.0"
+            VER=$(grep -oP 'AssemblyVersion\("\K[0-9]+\.[0-9]+\.[0-9]+' Properties/AssemblyInfo.cs || echo "1.0.0")
+            TAG="v${VER}"
           fi
           echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
           echo "version=${VER}" >> "$GITHUB_OUTPUT"
